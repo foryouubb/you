@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 Tahun Bersamamu 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 0;
+            color: #5d4037;
+        }
+
+        /* --- CONTAINER (UKURAN DI PERBESAR) --- */
+        .container {
+            width: 92%;
+            max-width: 600px; /* Diperbesar dari 450px */
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- PAGES --- */
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-out forwards;
+            padding: 30px 25px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+            min-height: auto; /* Dihapus fixed height */
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page.active { 
+            display: flex; 
+            min-height: 80vh; /* Agar mengisi layar */
+            justify-content: center;
+        }
+
+        /* --- UKURAN KHUSUS PAGE FINAL (LEBIH BESAR) --- */
+        #page-final {
+            min-height: 100vh; /* Mengisi layar penuh */
+            padding-bottom: 50px;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff6b81;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #6d4c41;
+        }
+
+        /* --- INPUT & BUTTONS --- */
+        input[type="number"] {
+            padding: 12px;
+            border-radius: 20px;
+            border: 2px solid #ffb7b2;
+            outline: none;
+            text-align: center;
+            font-size: 1.2rem;
+            width: 70%;
+            margin-bottom: 15px;
+            font-family: 'Quicksand', sans-serif;
+            color: #ff6b81;
+            background: #fff;
+        }
+
+        button {
+            background: #ff6b81;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(255, 107, 129, 0.3);
+            font-family: 'Quicksand', sans-serif;
+            position: relative;
+        }
+
+        button:hover { transform: scale(1.05); background: #ff4757; }
+        
+        .btn-secondary {
+            background: #ffb7b2;
+            color: #fff;
+        }
+        .btn-secondary:hover { background: #ff9e99; }
+
+        /* --- YOUTUBE CONTAINER --- */
+        .music-section {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .youtube-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: #000;
+        }
+
+        .youtube-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- ERROR MESSAGE --- */
+        .error-text {
+            color: #d63031;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-weight: bold;
+        }
+
+        /* --- ANIMATION --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* --- FLOATING HEARTS --- */
+        .heart {
+            position: absolute;
+            color: #ff6b81;
+            font-size: 20px;
+            animation: floatUp 5s linear infinite;
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            h1 { font-size: 1.8rem; }
+            p { font-size: 1rem; }
+            .container { width: 95%; }
+            #page-final { min-height: 100vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        
+        <!-- 1. LOGIN PAGE -->
+        <div id="page-login" class="page active">
+            <h1>Haloo Jamett 💖</h1>
+            <p>Ada sesuatu buat kamu.<br>Masukkan PIN tanggal lahir aku ya:</p>
+            
+            <input type="number" id="pin-input" placeholder="PIN (contoh: 240224)">
+            <br>
+            <button onclick="checkPin()">Buka 📦</button>
+            <p id="login-error" class="error-text">Ups, salah PIN! Coba lagi Sayang 😤</p>
+        </div>
+
+        <!-- 2. CONFIRM PAGE -->
+        <div id="page-confirm" class="page">
+            <h1>Hei Kamu... 💕</h1>
+            <p>Aku mau ngasih sesuatu nih.<br>Kamu mau lanjut lihat nggak?</p>
+            <div>
+                <button onclick="goToPage('page-question')">IYA 💖</button>
+                <button id="btn-tidak-1" class="btn-secondary" 
+                        onmouseover="moveButton(this, 'confirm-error')" 
+                        ontouchstart="moveButton(this, 'confirm-error')"
+                        onclick="showError('confirm-error')">
+                    TIDAK 🙃
+                </button>
+            </div>
+            <p id="confirm-error" class="error-text">Yaaa jangan gitu dong 😖</p>
+        </div>
+
+        <!-- 3. QUESTION PAGE -->
+        <div id="page-question" class="page">
+            <h1>Tunggu Dulu! 🧐</h1>
+            <p>Jawab jujur ya...</p>
+            <p style="font-size: 1.2rem; font-weight: bold;">"Menurut kamu, kamu cantik nggak?"</p>
+            
+            <div>
+                <button id="btn-cantik" onclick="goToPage('page-final')">
+                    CANTIK BANGET 😍💖
+                </button>
+                <button id="btn-ga" class="btn-secondary" 
+                        onmouseover="moveButton(this, 'question-error')" 
+                        ontouchstart="moveButton(this, 'question-error')"
+                        onclick="showError('question-error')">
+                    Ga
+                </button>
+            </div>
+            <p id="question-error" class="error-text">Jawabanmu tidak valid! Coba lagi 😤</p>
+        </div>
+
+        <!-- 4. FINAL PAGE (UKURAN LEBIH BESAR) -->
+        <div id="page-final" class="page">
+            <h1>Happy Anniversary 💖</h1>
+            
+            <p style="text-align: left; font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px;">
+                halooo sayangkuu cantikkku
+                <br><br>
+                aku ga nyangka kita pacaran udah 2 tahun ajaa, aku cuma bisa bilang makasii ke kamu? makasii udah bertahan sama aku sampai sekarang, makasii udah selalu ada buat aku, makasii bangett udah datang ke kehidupan akuu, walaupun aku orangnya sering ga peka dan ga ngertiin kamu. aku minta maaf banget kalau aku sering bikin kamu risih ataupun kesel sama aku, maafin segala kekurangan aku yaa??
+                <br><br>
+                aku ga bisa ngetik yang panjang disini, tapi aku beneran merasa bersyukur bangett punya pacar kaya kamu, aku beneran jatuh banget sama kamu, sama kamu itu the most level of my happinest, hope i can have much time with you, aku tau kita ga bisa selamanya, tapi aku mau nemenin kamu yang lamaa sampai kamu ketemuu orang yang cocok.
+                <br><br>
+                lagu yang ada debajo ini kayanya mirip sama isi hati aku, aku berharap kamu bisa ketemu orang yang lebih baik daripada aku dan bisa ngetreat kamu lebihh. apapun yang terjadi kayanya aku ga bakal bisa lupain kamu karena kamuu orang yang paling aku sayang, dan aku mau kamu bahagiaa.
+                <br><br>
+                <strong style="font-size: 1.15rem;">i love you today, tomorrow, and always 🤍</strong>
+            </p>
+
+            <div class="music-section">
+                <div class="youtube-container">
+                    <iframe 
+                        src="https://www.youtube.com/embed/jSzTz6r8aHQ?si=dSddUriImQ_rBJM4" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p style="margin-top: 10px; font-size: 0.85rem; margin-bottom: 0;">Klik play untuk dengerin lagunya yaa 🎵</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const CORRECT_PIN = "140307";
+
+        function checkPin() {
+            const inputVal = document.getElementById('pin-input').value;
+            const errorMsg = document.getElementById('login-error');
+            
+            if (inputVal === CORRECT_PIN) {
+                goToPage('page-confirm');
+            } else {
+                errorMsg.style.opacity = '1';
+                document.getElementById('pin-input').value = '';
+                setTimeout(() => { errorMsg.style.opacity = '0'; }, 2000);
+            }
+        }
+
+        function goToPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            if (pageId === 'page-final') {
+                startHeartRain();
+            }
+        }
+
+        function moveButton(btn, errorId) {
+            const maxWidth = window.innerWidth - btn.offsetWidth - 40;
+            const maxHeight = window.innerHeight - btn.offsetHeight - 40;
+
+            const safeMaxWidth = Math.max(maxWidth, 10);
+            const safeMaxHeight = Math.max(maxHeight, 10);
+
+            const randomX = Math.floor(Math.random() * safeMaxWidth) + 20;
+            const randomY = Math.floor(Math.random() * safeMaxHeight) + 20;
+
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.zIndex = '100';
+            btn.style.margin = '0';
+
+            if (errorId) {
+                showError(errorId);
+            }
+        }
+
+        function showError(errorId) {
+            const errMsg = document.getElementById(errorId);
+            if (errMsg) {
+                errMsg.style.opacity = '1';
+                setTimeout(() => { errMsg.style.opacity = '0'; }, 2000);
+            }
+        }
+
+        function startHeartRain() {
+            const container = document.getElementById('hearts-container');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                heart.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        document.getElementById('pin-input').addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPin();
+            }
+        });
+    </script>
+</body>
+</html>
